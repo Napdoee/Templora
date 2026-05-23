@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Surat Undangan Bazaar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#0f0f1a;--surface:#1a1a2e;--surface2:#16213e;--card:#1e1e3a;--border:#2a2a4a;--primary:#6c63ff;--primary-glow:#6c63ff40;--accent:#00d4aa;--accent2:#ff6b9d;--text:#e8e8f0;--text-muted:#8888a8;--success:#00d4aa;--error:#ff4757;--warning:#ffa502}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+        .bg-grid{position:fixed;inset:0;background-image:radial-gradient(circle at 1px 1px,#ffffff08 1px,transparent 0);background-size:40px 40px;pointer-events:none;z-index:0}
+        .bg-glow{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(150px);opacity:.15;pointer-events:none;z-index:0}
+        .bg-glow-1{top:-200px;left:-100px;background:var(--primary)}
+        .bg-glow-2{bottom:-200px;right:-100px;background:var(--accent)}
+        .container{max-width:1100px;margin:0 auto;padding:20px 24px;position:relative;z-index:1}
+        header{text-align:center;padding:40px 0 30px}
+        header h1{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+        header p{color:var(--text-muted);font-size:.95rem}
+        .badge{display:inline-flex;align-items:center;gap:6px;background:var(--primary-glow);color:var(--primary);padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:600;margin-bottom:16px;border:1px solid #6c63ff30}
+        .tabs{display:flex;gap:8px;margin-bottom:24px;background:var(--surface);padding:6px;border-radius:14px;border:1px solid var(--border)}
+        .tab{flex:1;padding:12px;text-align:center;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s;color:var(--text-muted);border:none;background:none}
+        .tab.active{background:linear-gradient(135deg,var(--primary),#8b5cf6);color:#fff;box-shadow:0 4px 20px var(--primary-glow)}
+        .tab:hover:not(.active){color:var(--text);background:#ffffff08}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px;transition:all .3s}
+        .card:hover{border-color:#6c63ff40}
+        .card-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+        .card-title i{color:var(--primary);font-size:1.2rem}
+        .upload-zone{border:2px dashed var(--border);border-radius:14px;padding:50px 20px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+        .upload-zone:hover,.upload-zone.dragover{border-color:var(--primary);background:#6c63ff08}
+        .upload-zone i{font-size:2.5rem;color:var(--primary);margin-bottom:12px}
+        .upload-zone p{color:var(--text-muted);font-size:.9rem}
+        .upload-zone .highlight{color:var(--primary);font-weight:600}
+        input[type="file"]{display:none}
+        .form-group{margin-bottom:16px}
+        .form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+        .form-input{width:100%;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.95rem;font-family:inherit;transition:all .3s;outline:none}
+        .form-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .btn{padding:12px 24px;border:none;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
+        .btn-primary{background:linear-gradient(135deg,var(--primary),#8b5cf6);color:#fff;box-shadow:0 4px 20px var(--primary-glow)}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px var(--primary-glow)}
+        .btn-success{background:linear-gradient(135deg,var(--accent),#00b894);color:#fff}
+        .btn-success:hover{transform:translateY(-2px)}
+        .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-muted)}
+        .btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+        .btn-danger{background:transparent;border:1px solid var(--error);color:var(--error)}
+        .btn-danger:hover{background:var(--error);color:#fff}
+        .btn-sm{padding:8px 14px;font-size:.8rem;border-radius:8px}
+        .btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+        .btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+        table{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem}
+        thead th{background:var(--surface);padding:12px 14px;text-align:left;font-weight:600;color:var(--text-muted);text-transform:uppercase;font-size:.75rem;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+        thead th:first-child{border-radius:10px 0 0 0}
+        thead th:last-child{border-radius:0 10px 0 0}
+        tbody td{padding:12px 14px;border-bottom:1px solid #ffffff08;transition:background .2s}
+        tbody tr:hover td{background:#ffffff05}
+        tbody td .edit-input{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;width:100%;font-size:.85rem;font-family:inherit}
+        tbody td .edit-input:focus{border-color:var(--primary);outline:none}
+        .num-col{width:50px;text-align:center;color:var(--text-muted)}
+        .action-col{width:60px;text-align:center}
+        .delete-row{background:none;border:none;color:var(--error);cursor:pointer;font-size:1rem;opacity:.5;transition:all .2s;padding:4px}
+        .delete-row:hover{opacity:1;transform:scale(1.2)}
+        .toast{position:fixed;top:24px;right:24px;padding:14px 22px;border-radius:12px;font-weight:500;font-size:.9rem;z-index:1000;transform:translateX(120%);transition:transform .4s cubic-bezier(.68,-.55,.27,1.55);display:flex;align-items:center;gap:10px;max-width:400px;box-shadow:0 10px 40px #00000060}
+        .toast.show{transform:translateX(0)}
+        .toast-success{background:linear-gradient(135deg,#00d4aa,#00b894);color:#fff}
+        .toast-error{background:linear-gradient(135deg,#ff4757,#ff3838);color:#fff}
+        .toast-info{background:linear-gradient(135deg,var(--primary),#8b5cf6);color:#fff}
+        .progress-wrap{margin-top:20px;display:none}
+        .progress-bar{height:6px;background:var(--surface);border-radius:10px;overflow:hidden}
+        .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:10px;transition:width .5s}
+        .progress-text{font-size:.8rem;color:var(--text-muted);margin-top:6px;text-align:center}
+        .result-box{display:none;margin-top:20px;padding:24px;background:linear-gradient(135deg,#00d4aa10,#00b89410);border:1px solid #00d4aa30;border-radius:14px;text-align:center}
+        .result-box h3{color:var(--accent);margin-bottom:8px}
+        .result-box p{color:var(--text-muted);font-size:.9rem;margin-bottom:16px}
+        .empty-state{text-align:center;padding:40px;color:var(--text-muted)}
+        .empty-state i{font-size:2.5rem;margin-bottom:12px;opacity:.3}
+        .counter{display:inline-flex;align-items:center;gap:6px;background:var(--surface);padding:4px 12px;border-radius:8px;font-size:.8rem;color:var(--accent);font-weight:600;margin-left:auto}
+        .section-hidden{display:none}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in{animation:fadeIn .4s ease}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .spinner{display:inline-block;width:16px;height:16px;border:2px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+        @media(max-width:640px){
+            .form-row{grid-template-columns:1fr}
+            header h1{font-size:1.6rem}
+            .container{padding:14px}
+            .card{padding:18px}
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge"><i class="fas fa-envelope"></i> Surat Generator</div>
+            <h1><i class="fas fa-file-word"></i> Generator Undangan Bazaar</h1>
+            <p>Buat surat undangan secara massal dari template — cepat & mudah</p>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('excel')" id="tab-excel">
+                <i class="fas fa-file-excel"></i> Upload Excel
+            </button>
+            <button class="tab" onclick="switchTab('manual')" id="tab-manual">
+                <i class="fas fa-keyboard"></i> Input Manual
+            </button>
+        </div>
+
+        <!-- Excel Upload Section -->
+        <div id="section-excel" class="card fade-in">
+            <div class="card-title"><i class="fas fa-cloud-upload-alt"></i> Upload File Excel</div>
+            <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:16px">
+                Format: Kolom A = <strong>Nama</strong>, Kolom B = <strong>Nomor Surat</strong>
+            </p>
+            <div class="upload-zone" id="dropZone" onclick="document.getElementById('excelFile').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & drop file Excel di sini atau <span class="highlight">klik untuk browse</span></p>
+                <p style="margin-top:8px;font-size:.8rem;opacity:.6">Format: .xlsx, .xls</p>
+            </div>
+            <input type="file" id="excelFile" accept=".xlsx,.xls">
+        </div>
+
+        <!-- Manual Input Section -->
+        <div id="section-manual" class="card section-hidden fade-in">
+            <div class="card-title"><i class="fas fa-plus-circle"></i> Tambah Data Manual</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nama Penerima</label>
+                    <input type="text" class="form-input" id="inputNama" placeholder="contoh: Ikatan Alumni SI">
+                </div>
+                <div class="form-group">
+                    <label>Nomor Surat</label>
+                    <input type="text" class="form-input" id="inputNomor" placeholder="contoh: 048/A/SPm/PANPEL-...">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="addManualEntry()"><i class="fas fa-plus"></i> Tambahkan</button>
+        </div>
+
+        <!-- Data Table -->
+        <div class="card" id="dataCard" style="display:none">
+            <div class="card-title" style="justify-content:space-between;flex-wrap:wrap">
+                <span><i class="fas fa-list"></i> Daftar Penerima</span>
+                <span class="counter"><i class="fas fa-users"></i> <span id="entryCount">0</span> penerima</span>
+            </div>
+            <div style="overflow-x:auto">
+                <table>
+                    <thead><tr><th class="num-col">#</th><th>Nama Penerima</th><th>Nomor Surat</th><th class="action-col"></th></tr></thead>
+                    <tbody id="dataBody"></tbody>
+                </table>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" onclick="generateDocs()" id="btnGenerate"><i class="fas fa-cogs"></i> Generate Dokumen</button>
+                <button class="btn btn-danger btn-sm" onclick="clearAll()"><i class="fas fa-trash"></i> Hapus Semua</button>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-wrap" id="progressWrap">
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-text" id="progressText">Memproses...</div>
+            </div>
+
+            <!-- Result -->
+            <div class="result-box" id="resultBox">
+                <h3><i class="fas fa-check-circle"></i> Berhasil!</h3>
+                <p id="resultText">0 dokumen berhasil dibuat</p>
+                <button class="btn btn-success" onclick="downloadAll()"><i class="fas fa-download"></i> Download Semua (ZIP)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+    let entries = [];
+
+    // Tab switching
+    function switchTab(tab) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.getElementById('section-excel').classList.toggle('section-hidden', tab !== 'excel');
+        document.getElementById('section-manual').classList.toggle('section-hidden', tab !== 'manual');
+    }
+
+    // Toast notifications
+    function showToast(msg, type = 'info') {
+        const t = document.getElementById('toast');
+        t.className = 'toast toast-' + type;
+        t.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle') + '"></i> ' + msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    // Render table
+    function renderTable() {
+        const card = document.getElementById('dataCard');
+        const body = document.getElementById('dataBody');
+        if (entries.length === 0) { card.style.display = 'none'; return; }
+        card.style.display = 'block';
+        document.getElementById('entryCount').textContent = entries.length;
+        body.innerHTML = entries.map((e, i) => `
+            <tr>
+                <td class="num-col">${i + 1}</td>
+                <td><input class="edit-input" value="${escHtml(e.nama)}" onchange="entries[${i}].nama=this.value"></td>
+                <td><input class="edit-input" value="${escHtml(e.nomor)}" onchange="entries[${i}].nomor=this.value"></td>
+                <td class="action-col"><button class="delete-row" onclick="removeEntry(${i})" title="Hapus"><i class="fas fa-times"></i></button></td>
+            </tr>
+        `).join('');
+    }
+
+    function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function removeEntry(i) { entries.splice(i, 1); renderTable(); }
+
+    function clearAll() {
+        if (!confirm('Hapus semua data?')) return;
+        entries = [];
+        renderTable();
+        document.getElementById('resultBox').style.display = 'none';
+        document.getElementById('progressWrap').style.display = 'none';
+    }
+
+    // Manual input
+    function addManualEntry() {
+        const nama = document.getElementById('inputNama').value.trim();
+        const nomor = document.getElementById('inputNomor').value.trim();
+        if (!nama || !nomor) { showToast('Isi nama dan nomor surat!', 'error'); return; }
+        entries.push({ nama, nomor });
+        document.getElementById('inputNama').value = '';
+        document.getElementById('inputNomor').value = '';
+        renderTable();
+        showToast('Data ditambahkan!', 'success');
+    }
+
+    // Enter key support for manual input
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && (e.target.id === 'inputNama' || e.target.id === 'inputNomor')) addManualEntry();
+    });
+
+    // Excel upload
+    const dropZone = document.getElementById('dropZone');
+    const excelFile = document.getElementById('excelFile');
+
+    ['dragover','dragenter'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); }));
+    ['dragleave','drop'].forEach(ev => dropZone.addEventListener(ev, () => dropZone.classList.remove('dragover')));
+    dropZone.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) uploadExcel(e.dataTransfer.files[0]); });
+    excelFile.addEventListener('change', () => { if (excelFile.files.length) uploadExcel(excelFile.files[0]); });
+
+    async function uploadExcel(file) {
+        const fd = new FormData();
+        fd.append('file', file);
+        dropZone.innerHTML = '<div class="spinner"></div><p style="margin-top:12px;color:var(--text-muted)">Membaca file...</p>';
+        try {
+            const res = await fetch('/upload-excel', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (data.error) throw new Error(data.error);
+            entries = [...entries, ...data.data];
+            renderTable();
+            showToast(`${data.count} data berhasil dimuat dari Excel!`, 'success');
+        } catch (err) {
+            showToast('Gagal: ' + err.message, 'error');
+        }
+        dropZone.innerHTML = '<i class="fas fa-cloud-upload-alt"></i><p>Drag & drop file Excel di sini atau <span class="highlight">klik untuk browse</span></p><p style="margin-top:8px;font-size:.8rem;opacity:.6">Format: .xlsx, .xls</p>';
+    }
+
+    // Generate documents
+    async function generateDocs() {
+        if (entries.length === 0) { showToast('Tidak ada data!', 'error'); return; }
+        const btn = document.getElementById('btnGenerate');
+        const pw = document.getElementById('progressWrap');
+        const pf = document.getElementById('progressFill');
+        const pt = document.getElementById('progressText');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Memproses...';
+        pw.style.display = 'block';
+        document.getElementById('resultBox').style.display = 'none';
+        pf.style.width = '30%';
+        pt.textContent = 'Mengirim data ke server...';
+
+        try {
+            pf.style.width = '60%';
+            pt.textContent = 'Membuat dokumen...';
+            const res = await fetch('/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ entries })
+            });
+            const data = await res.json();
+            if (data.error) throw new Error(data.error);
+            pf.style.width = '100%';
+            pt.textContent = 'Selesai!';
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('resultText').textContent = `${data.count} dokumen berhasil dibuat!`;
+            showToast(`${data.count} dokumen berhasil di-generate!`, 'success');
+        } catch (err) {
+            showToast('Gagal: ' + err.message, 'error');
+            pf.style.width = '0';
+            pt.textContent = 'Gagal memproses';
+        }
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-cogs"></i> Generate Dokumen';
+    }
+
+    function downloadAll() { window.location.href = '/download-all'; }
+    </script>
+</body>
+</html>
