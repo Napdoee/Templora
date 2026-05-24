@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+
+# Runtime/generated files
+output/*
+active_template/*
+uploads/*
+
+# Legacy folders from previous flow
+uploaded_templates/*
+template_presets/*
+
+# Keep folders if they remain in repo
+!output/.gitkeep
+!active_template/.gitkeep
+!uploads/.gitkeep
+!uploaded_templates/.gitkeep
+!template_presets/.gitkeep
